@@ -1,473 +1,311 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0f1419">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Λαχανικά Κύπρου | Hort Guide</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omiros apps</title>
+<script>/* the Hort CY Android app and installed copies open this address: send them on to Hort CY */
+if (document.referrer.startsWith("android-app://io.github.omiroskaseris.twa") || matchMedia("(display-mode: standalone)").matches || navigator.standalone) location.replace("/hort-cy/");</script>
+<meta name="claude:search" content="A personal software portfolio showing desktop and mobile apps as an edge-to-edge wall of large illustrated covers on a dark ground. Visitors open a cover for features, requirements, version and download, read a short about page, and switch between English and Greek. Also known as an app portfolio, project gallery or downloads page.">
 <style>
-:root {
-  --bg: #0f1419;
-  --card: #1a2332;
-  --accent: #2ecc71;
-  --accent2: #27ae60;
-  --text: #e8f0e8;
-  --muted: #8fa3b0;
-  --border: #2a3a4a;
-  --danger: #e74c3c;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding-bottom: 80px;
-  line-height: 1.4;
-}
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: linear-gradient(180deg, #0f1419 90%, transparent);
-  padding: 12px 16px 8px;
-}
-h1 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 8px;
-  letter-spacing: -0.3px;
-}
-.search-box {
-  position: relative;
-}
-#search {
-  width: 100%;
-  padding: 14px 16px 14px 44px;
-  border: 2px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--text);
-  font-size: 16px; /* prevents zoom on iOS */
-  outline: none;
-  transition: border-color 0.2s;
-}
-#search:focus { border-color: var(--accent); }
-.search-icon {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  font-size: 18px;
-  pointer-events: none;
-}
-.filters {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 10px 16px 6px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.filters::-webkit-scrollbar { display: none; }
-.chip {
-  flex-shrink: 0;
-  padding: 8px 14px;
-  border-radius: 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
-}
-.chip.active {
-  background: var(--accent);
-  color: #0f1419;
-  border-color: var(--accent);
-}
-.stats {
-  display: flex;
-  gap: 12px;
-  padding: 4px 16px 8px;
-  font-size: 12px;
-  color: var(--muted);
-  align-items: center;
-  flex-wrap: wrap;
-}
-.stats span { color: var(--accent); font-weight: 600; }
-.sort-box {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-#sort {
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--text);
-  border-radius: 10px;
-  padding: 6px 10px;
-  font-size: 12px;
-  outline: none;
-  max-width: 140px;
-}
-#sort:focus { border-color: var(--accent); }
-main {
-  padding: 0 12px 20px;
-}
-.card {
-  background: var(--card);
-  border-radius: 16px;
-  margin-bottom: 12px;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  transition: transform 0.15s;
-}
-.card:active { transform: scale(0.985); }
-.card-header {
-  padding: 14px 16px 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-.crop-name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text);
-}
-.badge {
-  background: rgba(46, 204, 113, 0.15);
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 8px;
-  white-space: nowrap;
-}
-.card-body {
-  padding: 0 16px 14px;
-}
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 12px;
-  margin-top: 8px;
-}
-.label {
-  font-size: 11px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  margin-bottom: 2px;
-}
-.value {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text);
-}
-.full { grid-column: 1 / -1; }
-.varieties {
-  font-size: 12.5px;
-  color: #a8c5b0;
-  line-height: 1.35;
-}
-.period {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(46, 204, 113, 0.12);
-  color: var(--accent);
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.empty {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--muted);
-}
-.empty svg { margin-bottom: 12px; opacity: 0.4; }
-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  padding: 10px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  color: var(--muted);
-  z-index: 50;
-}
-.source { color: var(--accent); }
-.highlight { background: rgba(46,204,113,0.25); border-radius: 3px; }
+:root{color-scheme:dark;--bg:#121314;--ink:#efeeea;--dim:#a3a29d;--line:#37393b;--amber:#ffb020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0;font-weight:400}
+[hidden]{display:none!important}
+.caps{text-transform:uppercase;letter-spacing:.09em}
 </style>
 </head>
 <body>
-<header>
-  <h1>🌿 Λαχανικά Κύπρου</h1>
-  <div class="search-box">
-    <span class="search-icon">🔍</span>
-    <input type="search" id="search" placeholder="Αναζήτηση είδους ή ποικιλίας..." autocomplete="off" enterkeyhint="search">
-  </div>
-</header>
-
-<div class="filters" id="filters">
-  <button class="chip active" data-filter="all">Όλα</button>
-  <button class="chip" data-filter="greenhouse">Θερμοκήπιο</button>
-  <button class="chip" data-filter="field">Χωράφι</button>
-  <button class="chip" data-filter="leafy">Φυλλώδη</button>
-  <button class="chip" data-filter="root">Ριζώδη</button>
-  <button class="chip" data-filter="fruit">Καρποφόρα</button>
-</div>
-
-<div class="stats">
-  <div>Είδη: <span id="count">0</span></div>
-  <div>Εμφάνιση: <span id="shown">0</span></div>
-  <div class="sort-box">
-    <label for="sort">Σορτ:</label>
-    <select id="sort">
-      <option value="sow-asc" selected>Σπορά (νωρίς→αργά)</option>
-      <option value="sow-desc">Σπορά (αργά→νωρίς)</option>
-      <option value="harvest-asc">Συγκομιδή (νωρίς→αργά)</option>
-      <option value="harvest-desc">Συγκομιδή (αργά→νωρίς)</option>
-      <option value="name-asc">Α → Ω</option>
-      <option value="name-desc">Ω → Α</option>
-      <option value="yield-desc">Απόδοση ↓</option>
-      <option value="yield-asc">Απόδοση ↑</option>
-    </select>
-  </div>
-</div>
-
-<main id="list"></main>
-
-<footer>
-  <span>MOA Cyprus Data</span>
-  <span class="source">Χρήσιμα στοιχεία καλλιέργειας</span>
-</footer>
 
 <script>
-const DATA = [
-  {name:"Αγγούρι θερμοκηπίου καλοκαιρινό", varieties:"Darbi, Fadia, Fenomeno, Gianko, Monir, Pruva, Tuana, Tornac", sow:"Μάρτιος-Μάιος", days:6, depth:"2,5-5", transplant:"-", rows:"130-160", plants:"30-50", seed:"300-400g", density:"1.250-2.550", harvest:"Μάιος-Αύγουστος", yield:"15.000-17.000", life:5, seedsg:"30-50", tags:["greenhouse","fruit"]},
-  {name:"Αγγούρι θερμοκηπίου χειμερινό", varieties:"Green Magic, Kaspian, Mercury, Number 1, Passandra, PS 64", sow:"Αύγουστος-Σεπτέμβριος", days:6, depth:"2,5-5", transplant:"-", rows:"130-160", plants:"30-50", seed:"300-400g", density:"1.250-2.550", harvest:"Οκτώβριος-Φεβρουάριος", yield:"8.000-13.500", life:5, seedsg:"30-50", tags:["greenhouse","fruit"]},
-  {name:"Αγγούρι χωραφιού", varieties:"Lictos, Livas, Ramezz, Tempo, Thamin", sow:"Μάρτιος-Μάιος, Αύγουστος-Σεπτέμβριος", days:6, depth:"2,5-5", transplant:"-", rows:"130-160", plants:"30-50", seed:"300-400g", density:"1.250-2.550", harvest:"Μάιος-Αύγουστος", yield:"3.500", life:5, seedsg:"30-50", tags:["field","fruit"]},
-  {name:"Αγκινάρα", varieties:"Άσπρη Κίτι, Μαύρη Μάμμαρι, Μαρτέζικη (Κίτι), Violet De Provence, Violetta Lunga di Romagna, Gigante di Romagne", sow:"-", days:"-", depth:"7-10", transplant:"Ιούλιος-Αύγουστος", rows:"90-120", plants:"60-90", seed:"-", density:"900-1.800", harvest:"Νοέμβριος-Μάιος", yield:"2.000-2.500", life:"-", seedsg:"-", tags:["field"]},
-  {name:"Αντίδι", varieties:"Monaco, Cigal, Romanesca Da Taglio, Tree Fine Marachaires, Zidane", sow:"Σεπτέμβριος-Μάρτιος", days:5, depth:"1", transplant:"Οκτώβριος-Απρίλιος", rows:"30-45", plants:"25-35", seed:"75-100g", density:"-", harvest:"Νοέμβριος-Μάιος", yield:"9.000 δέσμες", life:5, seedsg:"600", tags:["leafy","field"]},
-  {name:"Γλυκοπατάτα", varieties:"Beauregard, Georgia jet, Evangeline, Murasaki", sow:"Φεβρουάριος-Μάρτιος", days:"-", depth:"-", transplant:"Απρίλιος-Ιούλιος", rows:"100", plants:"25-40", seed:"-", density:"3.000-3.500", harvest:"Αύγουστος-Νοέμβριος", yield:"3.500-4.500", life:"-", seedsg:"-", tags:["root","field"]},
-  {name:"Γλιστρίδα", varieties:"ντόπια πλατύφυλλη, ντόπια στενόφυλλη", sow:"Μάρτιος-Αύγουστος", days:7, depth:"1", transplant:"-", rows:"15", plants:"8", seed:"500g", density:"-", harvest:"Μάιος-Νοέμβριος", yield:"12.000 δέσμες", life:"20-40", seedsg:"2.200-2.500", tags:["leafy","field"]},
-  {name:"Καλαμπόκι", varieties:"Basin R, Landmark, Overland, Sentinel, Tasty sweet", sow:"Μάρτιος-Ιούνιος", days:7, depth:"3-5", transplant:"Απρίλιος-Ιούλιος", rows:"70-100", plants:"20-25", seed:"500-750g", density:"4.000-7.000", harvest:"Ιούνιος-Νοέμβριος", yield:"1.500-2.000", life:1, seedsg:"4-7", tags:["field","fruit"]},
-  {name:"Καρότο", varieties:"Concerto, Nantes, Niagara, Nevis, Napa", sow:"Φεβρουάριος-Απρίλιος, Αύγουστος-Νοέμβριος", days:12, depth:"1-2", transplant:"-", rows:"15", plants:"8", seed:"750-1500g", density:"-", harvest:"Ολόχρονα", yield:"4.000-5.000", life:3, seedsg:"1.400", tags:["root","field"]},
-  {name:"Καρπούζι", varieties:"Crimson sweet, Pegasos, Melania, Centurion", sow:"Νοέμβριος-Ιανουάριος, Μάρτιος-Μάιος", days:5, depth:"3-5", transplant:"-", rows:"180-240", plants:"60-75", seed:"100-200g", density:"600-900", harvest:"Ιούνιος-Σεπτέμβριος", yield:"5.000-7.000", life:"4-5", seedsg:"7-27", tags:["field","fruit"]},
-  {name:"Κόλιανδρος", varieties:"American long, Caribe, ντόπια ποικιλία, Ταμασός", sow:"Αύγουστος-Μάρτιος", days:10, depth:"1-3", transplant:"-", rows:"30-45", plants:"30", seed:"1,5-2kg", density:"-", harvest:"Οκτώβριος-Ιούνιος", yield:"10.000 δέσμες", life:"4-5", seedsg:"-", tags:["leafy","field"]},
-  {name:"Κολοκάσι", varieties:"ντόπιες ποικιλίες", sow:"Μάρτιος-Απρίλιος", days:"-", depth:"10", transplant:"-", rows:"105", plants:"60", seed:"300kg", density:"1.600", harvest:"Σεπτέμβριος-Μάιος", yield:"4.000", life:"-", seedsg:"-", tags:["root","field"]},
-  {name:"Κολοκυθάκι", varieties:"Astia, Casablanca, Clarita, Mikonos, Senator, Sofia, Suberba", sow:"Μάρτιος-Σεπτέμβριος", days:7, depth:"2,5-5", transplant:"-", rows:"120-140", plants:"60", seed:"375-500g", density:"1.100-1.400", harvest:"Μάιος-Νοέμβριος", yield:"3.000", life:"4-5", seedsg:"10", tags:["field","fruit"]},
-  {name:"Κουκί (φρέσκο)", varieties:"ντόπια ποικιλία", sow:"Σεπτέμβριος-Ιανουάριος", days:6, depth:"5-8", transplant:"-", rows:"45-60", plants:"12-18", seed:"18-22kg", density:"-", harvest:"Νοέμβριος-Ιούνιος", yield:"1.000-2.000", life:"4-5", seedsg:"0,5", tags:["field"]},
-  {name:"Κουνουπίδι", varieties:"Arizona, Amerigo, Fargo, Skywalker, Snowball", sow:"Ιούλιος-Οκτώβριος", days:6, depth:"2", transplant:"Αύγουστος-Νοέμβριος", rows:"75-90", plants:"45-60", seed:"50g", density:"2.000-3.000", harvest:"Σεπτέμβριος-Μάιος", yield:"3.500-4.000", life:"4-5", seedsg:"350", tags:["field","leafy"]},
-  {name:"Κουλούμπρα", varieties:"Kossak", sow:"Αύγουστος-Φεβρουάριος", days:5, depth:"2", transplant:"Σεπτέμβριος-Μάρτιος", rows:"40-60", plants:"40-60", seed:"50g", density:"2.800-6.000", harvest:"Οκτώβριος-Μάιος", yield:"1.500-2.000", life:"4-5", seedsg:"400", tags:["field"]},
-  {name:"Κραμπί", varieties:"Farao, Bajonet, Destiny, Thomas", sow:"-", days:6, depth:"2", transplant:"Αύγουστος-Απρίλιος", rows:"45-75", plants:"30-45", seed:"50g", density:"3.000-7.000", harvest:"Ολόχρονα", yield:"3.000-4.000", life:"4-5", seedsg:"300", tags:["field","leafy"]},
-  {name:"Κραμπί κόκκινο", varieties:"Azzuro, Rookie, Romanov, Primero", sow:"-", days:6, depth:"2", transplant:"Αύγουστος-Απρίλιος", rows:"45-75", plants:"30-45", seed:"50g", density:"3.000-7.000", harvest:"Ολόχρονα", yield:"3.000-4.000", life:"4-5", seedsg:"300", tags:["field","leafy"]},
-  {name:"Κραμπί κινέζικο", varieties:"China express, Emiko, Manoko", sow:"Σεπτέμβριος-Δεκέμβριος", days:6, depth:"2", transplant:"Οκτώβριος-Φεβρουάριος", rows:"60-75", plants:"45", seed:"100g", density:"3.000-3.700", harvest:"Νοέμβριος-Απρίλιος", yield:"3.000", life:"3-5", seedsg:"300", tags:["field","leafy"]},
-  {name:"Κρεμμύδι ξηρό (κονάρι)", varieties:"ντόπια ποικιλία", sow:"Ιανουάριος-Φεβρουάριος", days:"-", depth:"3-5", transplant:"-", rows:"15-22", plants:"8-10", seed:"50-75kg", density:"-", harvest:"Ιούνιος-Ιούλιος", yield:"3.000", life:"-", seedsg:"-", tags:["root","field"]},
-  {name:"Κρεμμύδι ξηρό (σπόρος)", varieties:"Ada, Eytan, Mikado, Orlando, Texas grano 502", sow:"Νοέμβριος-Φεβρουάριος", days:10, depth:"1-2", transplant:"-", rows:"15-22", plants:"8-10", seed:"500-750g", density:"-", harvest:"Μάιος-Αύγουστος", yield:"3.500-5.000", life:"1-2", seedsg:"300", tags:["root","field"]},
-  {name:"Κρεμμυδάκι φρέσκο (σπόρος)", varieties:"White Lisbon", sow:"Σεπτέμβριος-Φεβρουάριος", days:10, depth:"1-2", transplant:"-", rows:"15", plants:"2-3", seed:"1,5-3kg", density:"-", harvest:"Νοέμβριος-Μάιος", yield:"10.000-15.000 δέσμες", life:"1-2", seedsg:"300", tags:["leafy","field"]},
-  {name:"Κρεμμυδάκι φρέσκο (κονάρι)", varieties:"ντόπια ποικιλία", sow:"Σεπτέμβριος-Φεβρουάριος", days:"-", depth:"3-5", transplant:"-", rows:"15", plants:"5", seed:"100-150kg", density:"-", harvest:"Οκτώβριος-Μάιος", yield:"10.000-15.000 δέσμες", life:"-", seedsg:"-", tags:["leafy","field"]},
-  {name:"Λάχανο", varieties:"ντόπια ποικιλία, White Silver 2", sow:"Αύγουστος-Μάρτιος", days:7, depth:"3-5", transplant:"Σεπτέμβριος-Απρίλιος", rows:"30-45", plants:"15-22", seed:"1-1,5kg", density:"-", harvest:"Ολόχρονα", yield:"9.000-13.000 δέσμες", life:4, seedsg:"60", tags:["leafy","field"]},
-  {name:"Λαχανάκι Βρυξελλών", varieties:"Franklin, Davlin", sow:"Ιούλιος-Αύγουστος", days:6, depth:"1-2", transplant:"Σεπτέμβριος-Οκτώβριος", rows:"60-75", plants:"45-60", seed:"50g", density:"2.200-3.700", harvest:"Δεκέμβριος-Απρίλιος", yield:"3.000", life:"4-5", seedsg:"300", tags:["field","leafy"]},
-  {name:"Λουβί (φρέσκο)", varieties:"διάφορες ντόπιες (Αργάκας, Μακροθύλακο), Καλιφόρνια Νο 5", sow:"Απρίλιος-Ιούνιος", days:7, depth:"5", transplant:"-", rows:"75", plants:"30-45", seed:"3-4,5kg", density:"-", harvest:"Ιούλιος-Νοέμβριος", yield:"1.500-2.000", life:3, seedsg:"4", tags:["field"]},
-  {name:"Μαϊντανός", varieties:"Gigante d'Italia", sow:"Φεβρουάριος-Μάιος, Σεπτέμβριος-Δεκέμβριος", days:21, depth:"1-2", transplant:"-", rows:"15-45", plants:"15-30", seed:"1kg", density:"-", harvest:"Ολόχρονα", yield:"18.000-25.000 δέσμες", life:"1-2", seedsg:"620", tags:["leafy","field"]},
-  {name:"Μάραθος-Φενόκιο", varieties:"Rondo, Mamuth", sow:"Ιούλιος-Οκτώβριος", days:"-", depth:"1-2", transplant:"Αύγουστος-Νοέμβριος", rows:"60", plants:"15", seed:"100g", density:"11.000", harvest:"Νοέμβριος-Μάρτιος", yield:"4.000", life:4, seedsg:"160", tags:["field"]},
-  {name:"Μαρούλι κεφαλωτό", varieties:"Great lakes 659, Iceberg, Iceking", sow:"Ολόχρονα", days:6, depth:"1-2", transplant:"Οκτώβριος-Μάρτιος", rows:"45", plants:"15-30", seed:"50g", density:"7.500-15.000", harvest:"Νοέμβριος-Απρίλιος", yield:"3.000-4.500", life:4, seedsg:"850", tags:["leafy","field"]},
-  {name:"Μαρούλι «Κος»", varieties:"Bacio, Kasam, Nader, Nogal, Paris island cos, Tamburo, Verde Degli Ortolani", sow:"Ολόχρονα", days:6, depth:"1-2", transplant:"Σεπτέμβριος-Μάιος", rows:"30-45", plants:"15-30", seed:"50g", density:"7.500-22.000", harvest:"Ολόχρονα", yield:"8.000-12.000 δέσμες", life:5, seedsg:"900", tags:["leafy","field"]},
-  {name:"Μαρούλι Lollo", varieties:"Lollo bionda, Lollo rossa, Lollo rosso Fesca, Levistro", sow:"Ολόχρονα", days:6, depth:"1-2", transplant:"Σεπτέμβριος-Μάιος", rows:"30-45", plants:"15-30", seed:"50g", density:"7.500-22.000", harvest:"Ολόχρονα", yield:"8.000-12.000 δέσμες", life:5, seedsg:"900", tags:["leafy","field"]},
-  {name:"Μελιτζάνα", varieties:"Ecavi, Galine, Scorpio, Traviata, Monarca", sow:"Φεβρουάριος-Απρίλιος, Ιούλιος-Αύγουστος", days:10, depth:"1-2", transplant:"Απρίλιος-Μάιος", rows:"90", plants:"60-75", seed:"25g", density:"1.500-1.850", harvest:"Ιούνιος-Δεκέμβριος", yield:"5.000-7.000", life:"4-5", seedsg:"275", tags:["field","fruit"]},
-  {name:"Μπάμια", varieties:"Clemson spineless, Ankur 10, Ankur 40, Anochi", sow:"Μάρτιος-Μάιος", days:10, depth:"2-3", transplant:"-", rows:"60-90", plants:"15-25", seed:"4-5kg", density:"-", harvest:"Ιούνιος-Νοέμβριος", yield:"2.000-3.000", life:2, seedsg:"20", tags:["field","fruit"]},
-  {name:"Μπιζέλι", varieties:"Onward, Rondo, Progress No 9", sow:"Σεπτέμβριος-Φεβρουάριος", days:8, depth:"4-5", transplant:"-", rows:"30-60", plants:"3-5", seed:"10-13kg", density:"-", harvest:"Νοέμβριος-Ιούλιος", yield:"1.500-2.000", life:3, seedsg:"3-10", tags:["field"]},
-  {name:"Μπρόκολο", varieties:"Lord, Marathon, Montop, Parthenon", sow:"Ιούλιος-Οκτώβριος", days:6, depth:"1-2", transplant:"Αύγουστος-Νοέμβριος", rows:"60-75", plants:"45-60", seed:"50g", density:"2.200-3.700", harvest:"Σεπτέμβριος-Απρίλιος", yield:"3.000", life:"3-4", seedsg:"320", tags:["field","leafy"]},
-  {name:"Παντζάρι", varieties:"Detroit 2, Detroit 3, Red Cloud", sow:"Σεπτέμβριος-Οκτώβριος, Φεβρουάριος", days:7, depth:"3-5", transplant:"-", rows:"30-45", plants:"6-8", seed:"1-1,5kg", density:"-", harvest:"Οκτώβριος-Ιούνιος", yield:"3.000-4.000", life:4, seedsg:"60", tags:["root","field"]},
-  {name:"Πατάτα ανοιξιάτικη", varieties:"Σπούντα, Άνναμπελ, Νίκολα, Λιζέτα, Μαρφόνα", sow:"Νοέμβριος-αρχές Φεβρουαρίου", days:14, depth:"15-20", transplant:"-", rows:"60-65", plants:"15-30", seed:"200-250kg", density:"-", harvest:"Μάρτιος-Ιούλιος", yield:"2.000-4.000", life:"-", seedsg:"-", tags:["root","field"]},
-  {name:"Πατάτα φθινοπωρινή", varieties:"Σπούντα, Άνναμπελ, Νίκολα, Λιζέτα, Μαρφόνα", sow:"Αύγουστος-μέσα Οκτωβρίου", days:14, depth:"15-20", transplant:"-", rows:"60-65", plants:"15-30", seed:"200-250kg", density:"-", harvest:"Νοέμβριος-τέλος Φεβρουαρίου", yield:"2.000-4.000", life:"-", seedsg:"-", tags:["root","field"]},
-  {name:"Πεπόνι", varieties:"Alamar, Amal, Ananas, Eden, Lavi gal, Raymond, Polinyka, Utopia", sow:"Μάρτιος-Μάιος", days:4, depth:"2,5-5", transplant:"Απρίλιος-Ιούνιος", rows:"150-180", plants:"60-75", seed:"50-100g", density:"750-1.100", harvest:"Ιούνιος-Σεπτέμβριος", yield:"4.000-5.000", life:"4-5", seedsg:"25-30", tags:["field","fruit"]},
-  {name:"Πιπέρι καυτερό", varieties:"ντόπια, Κενυάτικο, Ιαμαϊκό, Chilly 2123, Chilly 228, Chilly 32, Medina", sow:"Φεβρουάριος-Απρίλιος", days:10, depth:"1-2", transplant:"Απρίλιος-Μάιος", rows:"60", plants:"30", seed:"50g", density:"5.500", harvest:"Ιούλιος-Νοέμβριος", yield:"4.000", life:"3-4", seedsg:"160", tags:["field","fruit"]},
-  {name:"Πιπέρι γλυκό", varieties:"Asideo, California wonder, Festos, Mazurka, Orangery, Quadrado D'Asti Giallo, Robur, Sonar", sow:"Φεβρουάριος-Απρίλιος", days:10, depth:"1-2", transplant:"Απρίλιος-Μάιος", rows:"75", plants:"45-60", seed:"50g", density:"2.200-3.000", harvest:"Ιούλιος-Νοέμβριος", yield:"4.000-4.500", life:"3-4", seedsg:"160", tags:["field","fruit"]},
-  {name:"Πιπέρι κέρατο", varieties:"Sammy, Vaso", sow:"Φεβρουάριος-Απρίλιος", days:10, depth:"1-2", transplant:"Απρίλιος-Μάιος", rows:"75", plants:"45-60", seed:"50g", density:"2.200-3.000", harvest:"Ιούλιος-Νοέμβριος", yield:"4.000-4.500", life:"3-4", seedsg:"160", tags:["field","fruit"]},
-  {name:"Πράσο", varieties:"Bulgaarse Reuzen, Lungo Della Riviera, Lincoln", sow:"Ιούλιος-Οκτώβριος", days:10, depth:"1-2", transplant:"Μάιος-Αύγουστος", rows:"45", plants:"10-15", seed:"100g", density:"15.000-22.000", harvest:"Σεπτέμβριος-Δεκέμβριος", yield:"8.000 δέσμες", life:"1-2", seedsg:"350", tags:["leafy","field"]},
-  {name:"Ραδίκι", varieties:"ντόπια ποικιλία", sow:"Αύγουστος-Μάρτιος", days:10, depth:"1-2", transplant:"Σεπτέμβριος-Μάρτιος", rows:"30-45", plants:"15-22", seed:"50-100g", density:"-", harvest:"Νοέμβριος-Μάιος", yield:"10.000-12.000 δέσμες", life:5, seedsg:"850", tags:["leafy","field"]},
-  {name:"Ρεπάνι", varieties:"Champion, Red Hazera, Gloriette, Varda, Gigantec Siculo", sow:"Ολόχρονα", days:5, depth:"1-2", transplant:"-", rows:"10-22", plants:"4-7", seed:"2-2,5kg", density:"-", harvest:"Ολόχρονα", yield:"10.000 δέσμες", life:"4-5", seedsg:"110", tags:["root","field"]},
-  {name:"Ρόκα", varieties:"ντόπια ποικιλία, Rocket salad", sow:"Ιούλιος-Φεβρουάριος", days:10, depth:"1-2", transplant:"-", rows:"15-45", plants:"8-30", seed:"300-500g", density:"-", harvest:"Σεπτέμβριος-Απρίλιος", yield:"12.000 δέσμες", life:"4-5", seedsg:"-", tags:["leafy","field"]}
+/* ============ EDIT HERE ============
+   One block per app. Texts are [English, Greek].
+   version : "" hides the version line
+   link    : "" shows "In development"; a URL shows "Available" and a download link
+   web     : optional; URL of an online version, shows "Open web version"
+   page    : optional; a page of its own, opened directly from the wall
+   legal   : optional; [["privacy.html","privacy"],["license.html","license"]] adds the legal links
+   cover   : image file for the wall; empty = the built-in illustration
+   shots   : image files or URLs, e.g. ["shot1.png"]; empty = section hidden
+   log     : [["v0.02","2026-12-21",["English","Greek"]]]; empty = section hidden */
+const CONTACT = { github: "", email: "omiroskaseris@gmail.com" };
+
+const APPS = [
+  { id: "pc-health-operator", name: "PC Health Operator", version: "v1.7", platform: "Windows", link: "", cover: "",
+    page: "/apps/pc-health-operator.html",
+    legal: [["/apps/privacy.html", "privacy"], ["/apps/license.html", "license"]],
+    desc: ["PC health monitoring with a robot companion and AI chat.",
+           "Παρακολούθηση της υγείας του υπολογιστή, με ρομπότ-βοηθό και συνομιλία AI."],
+    features: [
+      ["Monitors PC health and answers questions about it in chat", "Παρακολουθεί την κατάσταση του υπολογιστή και απαντά σε ερωτήσεις στη συνομιλία"],
+      ["3D robot companion: in the app when open, on the desktop when minimized", "Τρισδιάστατο ρομπότ: μέσα στην εφαρμογή όταν είναι ανοιχτή, στην επιφάνεια εργασίας όταν ελαχιστοποιείται"],
+      ["Works with a local AI server or an online AI source", "Λειτουργεί με τοπικό διακομιστή AI ή με διαδικτυακή πηγή AI"],
+      ["No Windows notifications", "Χωρίς ειδοποιήσεις των Windows"]],
+    needs: ["Windows. Portable: data, logs and settings stay in the app folder.",
+            "Windows. Φορητή: δεδομένα, αρχεία καταγραφής και ρυθμίσεις μένουν στον φάκελο της εφαρμογής."],
+    shots: [], log: [] },
+
+  { id: "hort-cy", name: "Hort CY", version: "", platform: "Android", link: "", web: "/hort-cy/", cover: "",
+    desc: ["Vegetable growing guide for Cyprus.", "Οδηγός καλλιέργειας λαχανικών για την Κύπρο."],
+    features: [
+      ["Written for growing vegetables in Cyprus", "Γραμμένος για την καλλιέργεια λαχανικών στην Κύπρο"],
+      ["Fully offline after install", "Πλήρως εκτός σύνδεσης μετά την εγκατάσταση"],
+      ["Content in Greek", "Περιεχόμενο στα ελληνικά"]],
+    needs: ["Android. Google Play release in preparation.", "Android. Η έκδοση για το Google Play ετοιμάζεται."],
+    shots: [], log: [] },
+
+  { id: "rtsdesktop", name: "RTSDesktop", version: "", platform: "Windows", link: "", cover: "",
+    desc: ["Top-down 2D strategy game that plays itself.", "Δισδιάστατο παιχνίδι στρατηγικής με κάτοψη, που παίζει μόνο του."],
+    features: [
+      ["Infinite map with desert, forest and water", "Άπειρος χάρτης με έρημο, δάσος και νερό"],
+      ["Hero on autopilot: collects, builds and fights", "Ήρωας σε αυτόματο πιλότο: συλλέγει, χτίζει και πολεμά"],
+      ["Houses and farms bring in working villagers", "Σπίτια και αγροκτήματα φέρνουν χωρικούς που εργάζονται"]],
+    needs: ["Windows. Built with Python and pygame-ce.", "Windows. Φτιαγμένο με Python και pygame-ce."],
+    shots: [], log: [] },
+
+  { id: "greeklish", name: "Star Citizen Greeklish", version: "", platform: "Windows", link: "", cover: "",
+    desc: ["Mission and journal text in Greeklish, for a game without Greek support.",
+           "Αποστολές και ημερολόγιο σε Greeklish, για ένα παιχνίδι χωρίς υποστήριξη ελληνικών."],
+    features: [
+      ["Translates the readable text in global.ini", "Μεταφράζει το αναγνώσιμο κείμενο του global.ini"],
+      ["Keys, codes and placeholders stay untouched", "Κλειδιά, κωδικοί και μεταβλητές μένουν ανέπαφα"]],
+    needs: ["An installed copy of Star Citizen. Unofficial fan project.", "Εγκατεστημένο Star Citizen. Ανεπίσημο έργο θαυμαστή."],
+    shots: [], log: [] },
+
+  { id: "greektube", name: "Greektube", version: "", platform: "Web", link: "", web: "/Greektube/", cover: "",
+    desc: ["Greek and Cypriot videos in one place.", "Ελληνικά και κυπριακά βίντεο σε ένα μέρος."],
+    features: [
+      ["Filter by country, topic and date", "Φίλτρα ανά χώρα, θέμα και ημερομηνία"],
+      ["Live channels from Greece and Cyprus", "Ζωντανά κανάλια από Ελλάδα και Κύπρο"]],
+    needs: ["A web browser and an internet connection.", "Πρόγραμμα περιήγησης και σύνδεση στο διαδίκτυο."],
+    shots: [], log: [] },
 ];
+/* ============ END OF EDITS ============ */
+</script>
 
-const list = document.getElementById('list');
-const searchEl = document.getElementById('search');
-const sortEl = document.getElementById('sort');
-const countEl = document.getElementById('count');
-const shownEl = document.getElementById('shown');
-let activeFilter = 'all';
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;min-height:100px;padding:20px 35px}
+nav{display:flex;align-items:center;gap:26px;font-size:14px}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--dim);font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none;cursor:pointer}
+nav a span,nav button span{border-bottom:1px solid transparent;padding-bottom:3px}
+nav a:hover,nav button:hover,nav [aria-current]{color:var(--ink)}
+nav [aria-current] span{border-color:var(--ink)}
+h1{font-size:28px;line-height:1.1}
+h1 a{font-family:"Cambria Math","STIX Two Math","Noto Sans Math",serif;font-size:32px;text-decoration:none}
+@media(max-width:560px){header{flex-direction:column-reverse;align-items:flex-start;padding:20px 16px 10px}}
+</style>
+<header class="caps">
+  <nav>
+    <a href="#apps" id="n-apps"><span data-t="apps"></span></a>
+    <a href="#about" id="n-about"><span data-t="about"></span></a>
+    <button id="lang" type="button"><span></span></button>
+  </nav>
+  <h1><a href="#apps" aria-label="Omiros" data-t="name"></a></h1>
+</header>
 
-countEl.textContent = DATA.length;
-
-// Accent-free month map
-const MONTHS = [
-  ['ιανουαριος',1],['ιαν',1],['φεβρουαριος',2],['φεβ',2],
-  ['μαρτιος',3],['μαρ',3],['απριλιος',4],['απρ',4],
-  ['μαιος',5],['μαι',5],['ιουνιος',6],['ιουν',6],
-  ['ιουλιος',7],['ιουλ',7],['αυγουστος',8],['αυγ',8],
-  ['σεπτεμβριος',9],['σεπ',9],['οκτωβριος',10],['οκτ',10],
-  ['νοεμβριος',11],['νοε',11],['δεκεμβριος',12],['δεκ',12]
-];
-
-function stripAccents(s) {
-  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+<style>
+/* wall: two columns, no gaps, covers alternate square and wide */
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:10vw;grid-auto-flow:dense}
+.tile{position:relative;overflow:hidden;grid-row:span 3;color:#fff;text-decoration:none;background:#1d1f21}
+.tile:nth-child(odd){grid-column:1}.tile:nth-child(even){grid-column:2}
+.tile:nth-child(4n+1),.tile:nth-child(4n){grid-row:span 5}
+.tile:last-child:nth-child(odd){grid-column:1/-1;grid-row:span 3}
+.art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,2.6vw,34px);background:linear-gradient(transparent 60%,#000a)}
+.cap h2{font-size:clamp(17px,1.9vw,24px);line-height:1.25}
+.cap p{max-width:40ch;font-size:16px;line-height:1.45;margin-top:8px}
+.tile:focus-visible{outline-offset:-4px}
+@media(hover:hover){
+  .cap p{display:none}
+  .tile:hover .cap,.tile:focus-visible .cap{background:#000b;justify-content:center;align-items:center;text-align:center}
+  .tile:hover p,.tile:focus-visible p{display:block}
 }
+@media(max-width:640px){.wall{display:block}.tile{display:block;aspect-ratio:4/3}}
 
-function parseYield(y) {
-  if (!y || y === '-') return 0;
-  const m = String(y).replace(/\./g,'').match(/(\d+)/);
-  return m ? parseInt(m[1],10) : 0;
-}
+/* app page */
+.hero{position:relative;height:min(56vw,68vh);min-height:260px;overflow:hidden;background:#1d1f21}
+.page{max-width:1080px;margin:auto;padding:clamp(32px,5vw,64px) max(16px,3vw)}
+.page h2{font-size:clamp(28px,4vw,42px);line-height:1.12;outline:0}
+.lead{font-size:20px;line-height:1.5;color:var(--dim);max-width:46ch;margin-top:14px}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px 64px;margin-top:clamp(32px,4vw,52px)}
+h3{font-size:14px;color:var(--dim);margin-bottom:10px}
+.cols ul{padding:0;list-style:none}
+.cols li{padding:10px 0;border-top:1px solid var(--line)}
+.fact li{display:flex;justify-content:space-between;gap:16px}.fact li span:first-child{color:var(--dim)}
+.fact+h3{margin-top:32px}
+.wide{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.shots img{width:100%;display:block}
+.dl{margin-right:12px;display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 26px;background:var(--amber);color:#121314;font-size:14px;font-weight:600;text-decoration:none}
+.next{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px);padding-top:12px;font-size:14px}
+.next a{display:flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none}.next a:hover{color:var(--ink)}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;padding:30px 35px 44px;color:var(--dim);font-size:14px}
+@media(max-width:560px){footer{padding-inline:16px}}
+</style>
+<main id="view"></main>
+<footer><span data-t="foot"></span><span data-t="note"></span></footer>
 
-// Earliest month: 1-12, 0=ολόχρονα, 99=unknown
-function parseMonth(str) {
-  if (!str || str === '-' || str === '—') return 99;
-  const s = stripAccents(str);
-  if (s.includes('ολοχρονα')) return 0;
-  let best = 99;
-  for (const [name, num] of MONTHS) {
-    if (s.includes(name) && num < best) best = num;
+<script>
+{
+const T = {
+  name: ["𝒪ℳℋℛ𝒪𝒮", "𝒪ℳℋℛ𝒪𝒮"], apps: ["Apps", "Εφαρμογες"], about: ["About", "Σχετικα"],
+  foot: ["Omiros, Cyprus", "Όμηρος, Κύπρος"],
+  note: ["Covers are illustrations, not screenshots.", "Τα εξώφυλλα είναι εικονογραφήσεις, όχι στιγμιότυπα."],
+  dev: ["In development", "Σε ανάπτυξη"], ok: ["Available", "Διαθέσιμο"],
+
+  online: ["Web version online", "Διαθέσιμη στο web"], open: ["Open web version", "Άνοιγμα στο web"],
+  legal: ["Legal", "Νομικά"], privacy: ["Privacy notice", "Πολιτική απορρήτου (αγγλικά)"], license: ["License agreement", "Άδεια χρήσης (αγγλικά)"],
+  feat: ["Features", "Λειτουργίες"], req: ["Requirements", "Απαιτήσεις"], shots: ["Screenshots", "Στιγμιότυπα"],
+  log: ["Changelog", "Αλλαγές"], get: ["Download", "Λήψη"], info: ["Details", "Στοιχεία"],
+  plat: ["Platform", "Πλατφόρμα"], ver: ["Version", "Έκδοση"], stat: ["Status", "Κατάσταση"],
+  all: ["All apps", "Ολες οι εφαρμογες"], contact: ["Contact", "Επικοινωνία"],
+  role: ["Electrical engineer and technician, Cyprus", "Ηλεκτρολόγος μηχανικός και τεχνικός, Κύπρος"],
+  line: ["Tools built from field work. Local, portable, offline.", "Εργαλεία από τη δουλειά στο πεδίο. Τοπικά, φορητά, εκτός σύνδεσης."],
+  field: ["Field work", "Δουλειά στο πεδίο"], edu: ["Education", "Σπουδές"],
+  deg: ["Bachelor's degree in Electrical Engineering, Frederick University", "Πτυχίο Ηλεκτρολόγου Μηχανικού, Πανεπιστήμιο Frederick"]
+};
+const WORK = [["Air conditioning installation", "Εγκατάσταση κλιματιστικών"], ["Home appliance warranty repair", "Επισκευή οικιακών συσκευών εντός εγγύησης"],
+  ["Security camera installation", "Εγκατάσταση καμερών ασφαλείας"], ["Electrical work at a desalination plant", "Ηλεκτρολογικές εργασίες σε μονάδα αφαλάτωσης"]];
+
+/* ---------- cover art, drawn in code ---------- */
+const rng = s => () => ((s = Math.imul(s ^ s >>> 15, 2246822519) + 1831565813 | 0) >>> 0) / 4294967296;
+const f = n => n.toFixed(1);
+const svg = (w, h, s) => `<svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+const lg = (id, a, b, x = 0, y = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const rg = (id, a, b, cx = .5, cy = .5) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+
+const ART = {
+"pc-health-operator"() { // dark workshop, monitor trace, small robot on the desk
+  let trace = "M150 330";
+  for (const [x, y] of [[210,330],[226,312],[242,330],[262,330],[274,350],[292,232],[312,392],[326,330],[372,330],[390,308],[410,330],[470,330]]) trace += `L${x} ${y}`;
+  return svg(800, 800, `<defs>${rg("a1","#2f7f86","#0b1417")}${lg("a2","#12343a","#0a1d22")}${lg("a3","#f1efe8","#8f9594",1,.6)}${lg("a4","#3a2c22","#15100d")}${rg("a5","#ffb02066","#ffb02000")}</defs>
+  <path fill="#0b1417" d="M0 0H800V800H0z"/><circle cx="320" cy="320" r="560" fill="url(#a1)" opacity=".75"/>
+  ${[80,190,300,410,520,630,740].map(x => `<path d="M${x} 0V600" stroke="#000" stroke-opacity=".16" stroke-width="3"/>`).join("")}
+  <path fill="url(#a4)" d="M0 600H800V800H0z"/><path fill="#6b4c36" d="M0 600H800V606H0z"/>
+  <path fill="#2f8d9430" d="M120 606H510L590 800H30z"/>
+  <path fill="#0a0c0d" d="M270 520H360L380 600H250z"/><rect x="200" y="592" width="230" height="14" rx="5" fill="#0a0c0d"/>
+  <rect x="90" y="150" width="450" height="376" rx="14" fill="#0a0c0d"/><rect x="108" y="168" width="414" height="322" fill="url(#a2)"/>
+  ${[0,1,2,3,4,5,6].map(i => `<path d="M108 ${190+i*46}H522M${140+i*60} 168V490" stroke="#5fc3c8" stroke-opacity=".13"/>`).join("")}
+  <path d="${trace}" fill="none" stroke="#8ff0ea" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="470" cy="330" r="9" fill="#fff"/>
+  ${[.8,.55,.35].map((v, i) => `<path d="M150 ${432+i*17}H470" stroke="#0a2a2f" stroke-width="7"/><path d="M150 ${432+i*17}h${320*v}" stroke="#4aa9ad" stroke-width="7"/>`).join("")}
+  <path fill="#108e9c22" d="M108 168H330L200 490H108z"/>
+  <ellipse cx="640" cy="722" rx="130" ry="20" fill="#000" opacity=".55"/><circle cx="636" cy="455" r="190" fill="url(#a5)"/>
+  <path d="M596 640V704M680 640V704" stroke="#4b5051" stroke-width="22"/><path fill="#d5d4ce" d="M562 722q0-30 34-30t34 30zM648 722q0-30 34-30t34 30z"/>
+  <path d="M556 560q-50 34-34 88M720 560q48 28 40 84" fill="none" stroke="#565b5c" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="523" cy="652" r="17" fill="#d5d4ce"/><circle cx="760" cy="648" r="17" fill="#a7aaa8"/>
+  <path fill="url(#a3)" d="M560 540q78-22 156 0l-10 96q-68 30-136 0z"/><path fill="#0006" d="M668 533q28 2 48 7l-10 96q-20 9-44 13z"/>
+  <circle cx="626" cy="588" r="15" fill="#2a2f30"/><circle cx="626" cy="588" r="8" fill="#ffb020"/>
+  <rect x="612" y="508" width="52" height="28" fill="#3d4243"/>
+  <rect x="524" y="372" width="228" height="146" rx="62" fill="url(#a3)"/><path fill="#0005" d="M690 372q62 0 62 62v22q0 62-62 62 26-72 0-146z"/>
+  <rect x="546" y="400" width="172" height="90" rx="42" fill="#0c1112"/><path d="M574 412q60-10 108 0" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="598" cy="446" rx="13" ry="19" fill="#ffb020"/><ellipse cx="664" cy="446" rx="13" ry="19" fill="#ffb020"/>
+  <path d="M638 372V328" stroke="#565b5c" stroke-width="7"/><circle cx="638" cy="322" r="11" fill="#ffb020"/>`);
+},
+"hort-cy"() { // red soil, converging rows, tomatoes in the foreground
+  const r = rng(7); let rows = "", s = "";
+  for (let i = -9; i <= 9; i++) {
+    rows += `<path fill="#7b3420" d="M${400+i*17} 216L${400+i*150-34} 480H${400+i*150+40}z"/>`;
+    for (let k = 0; k < 17; k++) { const t = (k / 16) ** 1.9, x = 400 + i * (17 + 133 * t), y = 218 + 262 * t, q = 3 + 34 * t;
+      if (x < -50 || x > 850) continue;
+      s += `<ellipse cx="${f(x+q*.35)}" cy="${f(y+q*.3)}" rx="${f(q*1.05)}" ry="${f(q*.4)}" fill="#4a1c12" opacity=".5"/><circle cx="${f(x)}" cy="${f(y-q*.3)}" r="${f(q*.8)}" fill="#2f5a26"/><circle cx="${f(x-q*.25)}" cy="${f(y-q*.55)}" r="${f(q*.5)}" fill="${r() > .5 ? "#6f9a3a" : "#5b8a35"}"/>`; }
   }
-  return best;
+  const leaf = (x, y, a, z, c) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})"><path fill="${c}" d="M0 0C20-34 34-22 52-46 60-26 84-34 96-8 118-4 126 6 140 14 112 20 104 38 82 32 66 50 46 34 34 40 24 22 8 20 0 0z"/><path d="M4 2Q70-4 128 13M40 0L54-26M66 1L88-18M52 0L58 28M82 4L92 24" stroke="#1d3d17" stroke-opacity=".5" stroke-width="2.5" fill="none"/></g>`;
+  const tom = (x, y, z) => `<g transform="translate(${x} ${y}) scale(${z})"><path fill="url(#b3)" d="M0-46c44-16 74 12 72 50S38 72 0 70-74 42-72 4-44-62 0-46z"/><path fill="#7d120b" opacity=".45" d="M72 4c-2 38-34 68-72 66C40 56 62 30 58-22 70-12 73-4 72 4z"/><ellipse cx="-34" cy="-16" rx="13" ry="20" fill="#fff" opacity=".45" transform="rotate(28 -34 -16)"/><path fill="#33611f" d="M0-52l10 14 32-6-20 18 16 26-30-16-14 28-6-30-34 6 24-20-18-24 30 10z"/></g>`;
+  return svg(800, 480, `<defs>${lg("b1","#4f9fd0","#f3e3c0")}${lg("b2","#b7552f","#8a3a20")}${rg("b3","#f4583a","#c4200f",.35,.3)}</defs>
+  <path fill="url(#b1)" d="M0 0H800V230H0z"/><circle cx="210" cy="92" r="36" fill="#fff6d8"/>
+  <path fill="#9fb4bd" d="M0 178Q110 110 220 160T430 120 640 158 800 126V230H0z"/><path fill="#7d9079" d="M0 200Q140 160 280 192T560 176 800 196V230H0z"/>
+  <path fill="url(#b2)" d="M0 214H800V480H0z"/>${rows}${s}
+  <path d="M812 20Q700 70 640 150T560 300" fill="none" stroke="#3c6b25" stroke-width="13" stroke-linecap="round"/><path d="M640 150q50 30 62 78M590 232q-30 10-46 58" fill="none" stroke="#3c6b25" stroke-width="8"/>
+  ${leaf(650,130,150,1.5,"#3f7328")}${leaf(700,80,20,1.3,"#5c9434")}${leaf(600,220,165,1.15,"#4d852e")}
+  ${tom(704,292,1.15)}${tom(548,352,.95)}${tom(622,396,1.2)}${leaf(664,150,62,1.1,"#6aa33c")}`);
+},
+"rtsdesktop"() { // top-down map
+  const r = rng(41), W = 800, H = 480, c = 10, g = [];
+  for (let i = 0; i < 400; i++) g.push(r());
+  const sm = t => t * t * (3 - 2 * t), at = (x, y) => g[((y * 23 + x) % 400 + 400) % 400];
+  const n = (x, y) => { const a = Math.floor(x), b = Math.floor(y), u = sm(x - a), v = sm(y - b); return (at(a,b)*(1-u)+at(a+1,b)*u)*(1-v)+(at(a,b+1)*(1-u)+at(a+1,b+1)*u)*v; };
+  const hgt = (x, y) => { const h = .7 * n(x / 170 + 1, y / 170 + 2) + .3 * n(x / 60, y / 60), d = ((x - 410) / 225) ** 2 + ((y - 250) / 170) ** 2; return d < 1 ? Math.max(h, .5) : d < 1.2 ? Math.max(h, .42) : h; };
+  let m = "", o = "";
+  for (let y = 0; y < H; y += c) for (let x = 0; x < W; x += c) { const h = hgt(x, y), j = r();
+    const col = h < .33 ? "#1f5f78" : h < .4 ? "#2f7f92" : h < .455 ? (j > .5 ? "#dcc48c" : "#d3b97e") : h < .7 ? (j > .5 ? "#7f9a4c" : "#778f46") : (j > .5 ? "#c6aa6c" : "#bfa263");
+    m += `<path fill="${col}" d="M${x} ${y}h${c+.5}v${c+.5}h-${c+.5}z"/>`; }
+  for (let i = 0; i < 520; i++) { const x = r() * W, y = r() * H, h = hgt(x, y), q = 6 + r() * 6;
+    if (h < .48 || h > .7 || x > 225 && x < 590 && y > 110 && y < 390) continue;
+    o += `<ellipse cx="${f(x+6)}" cy="${f(y+6)}" rx="${f(q)}" ry="${f(q)}" fill="#1c2a14" opacity=".45"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(q)}" fill="#33552a"/><circle cx="${f(x-2)}" cy="${f(y-2)}" r="${f(q*.55)}" fill="#54793a"/>`; }
+  const house = (x, y, w, h, a = "#b2553a", b = "#8b3c28") => `<path fill="#0005" d="M${x+8} ${y+8}h${w}v${h}h-${w}z"/><path fill="${a}" d="M${x} ${y}h${w}v${h/2}h-${w}z"/><path fill="${b}" d="M${x} ${y+h/2}h${w}v${h/2}h-${w}z"/><path d="M${x} ${y+h/2}h${w}" stroke="#e9b08e" stroke-width="2"/>`;
+  const farm = (x, y) => `<path fill="#6d4a2a" d="M${x} ${y}h84v56h-84z"/>` + [0,1,2,3,4,5].map(i => `<path d="M${x+5} ${y+7+i*8.4}h74" stroke="#d6b440" stroke-width="4" stroke-dasharray="5 3"/>`).join("");
+  let men = ""; for (let i = 0; i < 16; i++) { const x = 270 + r() * 280, y = 150 + r() * 210; men += `<circle cx="${f(x+2)}" cy="${f(y+3)}" r="4.5" fill="#0006"/><circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="#efe2c4"/>`; }
+  return svg(W, H, `<g shape-rendering="crispEdges">${m}</g>${o}
+  <path d="M250 262Q400 236 580 268M404 130Q418 250 392 384" stroke="#c9ae78" stroke-width="13" fill="none" stroke-linecap="round" opacity=".85"/>
+  ${farm(262,298)}${farm(462,130)}${house(284,150,52,38)}${house(346,168,40,34)}${house(438,204,46,36)}${house(500,214,42,32)}${house(446,300,74,54,"#7d8790","#5c656d")}${house(536,300,34,44)}
+  <path fill="#0005" d="M388 248h44v44h-44z"/><path fill="#a9a69c" d="M380 240h44v44h-44z"/><path fill="#7e7b73" d="M388 248h28v28h-28z"/>${men}
+  <circle cx="364" cy="316" r="17" fill="none" stroke="#ffb020" stroke-width="3"/><circle cx="364" cy="316" r="7" fill="#fff"/>`);
+},
+"greektube"() { // evening room, a screen showing sea and a white village
+  let v = "";
+  for (const [x, y, w, h] of [[470,196,60,54],[522,176,54,74],[570,204,70,46],[632,186,48,64],[676,210,58,40]]) v += `<path fill="#f3efe6" d="M${x} ${y}h${w}v${h}h-${w}z"/><path fill="#2b6ea6" d="M${x+w*.4} ${y+h*.45}h${w*.2}v${h*.55}h-${w*.2}z"/>`;
+  return svg(1200, 400, `<defs>${lg("e1","#24202e","#0f0d14")}${lg("e2","#f0a35e","#f6d9a8")}${lg("e3","#2f7fa8","#164a68")}${rg("e4","#f0a35e55","#f0a35e00")}</defs>
+  <path fill="url(#e1)" d="M0 0H1200V400H0z"/><ellipse cx="600" cy="200" rx="560" ry="260" fill="url(#e4)"/><path fill="#17131c" d="M0 336H1200V400H0z"/>
+  <rect x="340" y="44" width="520" height="284" rx="10" fill="#08070a"/><path fill="url(#e2)" d="M352 56H848V250H352z"/><circle cx="430" cy="190" r="34" fill="#fff3d6"/>
+  <path fill="#b98a63" d="M440 250Q520 196 600 206T760 196 848 176V250z"/>${v}<path fill="#2b6ea6" d="M526 176a23 23 0 0 1 46 0z"/>
+  <path fill="url(#e3)" d="M352 250H848V316H352z"/><path d="M380 268H470M400 284H440M560 276H700M610 294H660" stroke="#f6d9a8" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="600" cy="186" r="42" fill="#000" opacity=".55"/><path fill="#fff" d="M587 164l36 22-36 22z"/>
+  <path d="M480 336l-22 30M720 336l22 30" stroke="#2c2733" stroke-width="8" stroke-linecap="round"/><path fill="#2c2733" d="M430 326H770V338H430z"/>`);
+},
+"greeklish"() { // planet limb, Greek line above its Latin transliteration
+  const r = rng(99); let s = "";
+  for (let i = 0; i < 260; i++) { const q = r(); s += `<circle cx="${f(r()*800)}" cy="${f(r()*620)}" r="${f(.5+q*q*1.9)}" fill="${q > .8 ? "#ffe2b8" : "#dfe8ff"}" opacity="${f(.35+q*.6)}"/>`; }
+  const font = `font-family="Avenir Next,Segoe UI,Roboto,sans-serif" text-anchor="middle"`;
+  return svg(800, 800, `<defs>${lg("d1","#07080f","#1b1730")}${lg("d2","#e08a5a","#2a1230",.7,1)}${rg("d3","#ff9c6a88","#ff9c6a00")}<clipPath id="d4"><circle cx="470" cy="1090" r="590"/></clipPath></defs>
+  <path fill="url(#d1)" d="M0 0H800V800H0z"/>${s}
+  <circle cx="470" cy="1090" r="700" fill="url(#d3)"/><circle cx="470" cy="1090" r="598" fill="#ffc79a" opacity=".55"/><circle cx="470" cy="1090" r="590" fill="url(#d2)"/>
+  <g clip-path="url(#d4)" fill="none" stroke-linecap="round"><path d="M-60 700Q300 560 860 660" stroke="#f3b184" stroke-width="22" opacity=".45"/><path d="M-60 760Q320 620 860 730" stroke="#7a3348" stroke-width="30" opacity=".5"/><path d="M60 800Q400 690 860 800" stroke="#e9a077" stroke-width="12" opacity=".4"/></g>
+  <circle cx="654" cy="150" r="44" fill="#8d8aa3"/><path fill="#1a172c" opacity=".8" d="M668 108a44 44 0 1 1-46 72 52 52 0 0 0 46-72z"/>
+  <text x="400" y="290" ${font} font-size="96" fill="#fff" opacity=".42">Αποστολή</text><text x="400" y="398" ${font} font-size="96" fill="#fff">Apostoli</text>`);
 }
+};
 
-function highlight(text, q) {
-  if (!q) return text;
-  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-  return text.replace(re, '<span class="highlight">$1</span>');
+const $ = s => document.querySelector(s), view = $("#view");
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let L = 0;
+try { L = localStorage.getItem("lang") === "el" ? 1 : 0; } catch {}
+const t = k => T[k][L], x = p => esc(p[L]);
+const cover = a => a.cover ? `<img class="art" src="${esc(a.cover)}" alt="">` : ART[a.id] ? ART[a.id]() : "";
+
+const url = a => a.page ? esc(a.page) : "#" + esc(a.id); const wall = () => `<div class="wall">${APPS.map(a => `<a class="tile" href="${url(a)}">${cover(a)}<div class="cap"><h2 class="caps">${esc(a.name)}</h2><p>${x(a.desc)}</p></div></a>`).join("")}</div>`;
+
+const app = a => { const nx = APPS[(APPS.indexOf(a) + 1) % APPS.length];
+  return `<div class="hero">${cover(a)}</div><article class="page"><h2 class="caps" tabindex="-1">${esc(a.name)}</h2><p class="lead">${x(a.desc)}</p>
+  ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}${a.web ? `<a class="dl" href="${esc(a.web)}">${t("open")}</a>` : ""}
+  <div class="cols"><section><h3>${t("feat")}</h3><ul>${a.features.map(i => `<li>${x(i)}</li>`).join("")}</ul></section>
+  <section><h3>${t("info")}</h3><ul class="fact"><li><span>${t("plat")}</span><span>${esc(a.platform)}</span></li>${a.version ? `<li><span>${t("ver")}</span><span>${esc(a.version)}</span></li>` : ""}<li><span>${t("stat")}</span><span>${a.link ? t("ok") : a.web ? t("online") : t("dev")}</span></li></ul>
+  <h3>${t("req")}</h3><ul><li>${x(a.needs)}</li></ul>${a.legal ? `<h3 style="margin-top:32px">${t("legal")}</h3><ul>${a.legal.map(l => `<li><a href="${esc(l[0])}">${t(l[1])}</a></li>`).join("")}</ul>` : ""}</section>
+  ${a.shots.length ? `<section class="wide"><h3>${t("shots")}</h3><div class="shots">${a.shots.map(s => `<img src="${esc(s)}" alt="${esc(a.name)}" loading="lazy">`).join("")}</div></section>` : ""}
+  ${a.log.length ? `<section class="wide"><h3>${t("log")}</h3><ul>${a.log.map(l => `<li>${esc(l[0])}, ${esc(l[1])}: ${x(l[2])}</li>`).join("")}</ul></section>` : ""}</div>
+  <div class="next caps"><a href="#apps">${t("all")}</a><a href="${url(nx)}">${esc(nx.name)}</a></div></article>`; };
+
+const about = () => `<article class="page"><h2 tabindex="-1">${t("role")}</h2><p class="lead">${t("line")}</p>
+  <div class="cols"><section><h3>${t("field")}</h3><ul>${WORK.map(w => `<li>${x(w)}</li>`).join("")}</ul></section>
+  <section><h3>${t("edu")}</h3><ul><li>${t("deg")}</li></ul>${CONTACT.github || CONTACT.email ? `<h3 style="margin-top:32px">${t("contact")}</h3><ul>${CONTACT.github ? `<li><a href="${esc(CONTACT.github)}">GitHub</a></li>` : ""}${CONTACT.email ? `<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>` : ""}</ul>` : ""}</section></div></article>`;
+
+function draw(moved) {
+  const h = location.hash.slice(1), a = APPS.find(a => a.id === h), ab = h === "about"; if (a && a.page) return location.replace(a.page);
+  document.documentElement.lang = L ? "el" : "en";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  $("#lang span").textContent = L ? "EN" : "EL";
+  $("#lang").setAttribute("aria-label", L ? "Switch to English" : "Αλλαγή σε ελληνικά");
+  for (const [id, on] of [["#n-apps", !ab], ["#n-about", ab]]) on ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current");
+  view.innerHTML = a ? app(a) : ab ? about() : wall();
+  if (moved) { scrollTo(0, 0); view.querySelector("[tabindex]")?.focus({ preventScroll: true }); }
 }
-
-function render(items, q = '') {
-  shownEl.textContent = items.length;
-  if (!items.length) {
-    list.innerHTML = `<div class="empty"><div style="font-size:48px">🌱</div><div>Δεν βρέθηκαν αποτελέσματα</div></div>`;
-    return;
-  }
-  list.innerHTML = items.map(d => `
-    <article class="card">
-      <div class="card-header">
-        <div class="crop-name">${highlight(d.name, q)}</div>
-        <div class="badge">${d.harvest.includes('Ολόχρονα') ? 'Ολόχρονα' : d.harvest.split('-')[0]}</div>
-      </div>
-      <div class="card-body">
-        <div class="full">
-          <div class="label">Κυριότερες ποικιλίες</div>
-          <div class="varieties">${highlight(d.varieties, q)}</div>
-        </div>
-        <div class="row">
-          <div>
-            <div class="label">Σπορά / Φύτευση</div>
-            <div class="value period">${d.sow || '—'}</div>
-          </div>
-          <div>
-            <div class="label">Συγκομιδή</div>
-            <div class="value period">${d.harvest || '—'}</div>
-          </div>
-          <div>
-            <div class="label">Μεταξύ γραμμών (cm)</div>
-            <div class="value">${d.rows || '—'}</div>
-          </div>
-          <div>
-            <div class="label">Μεταξύ φυτών (cm)</div>
-            <div class="value">${d.plants || '—'}</div>
-          </div>
-          <div>
-            <div class="label">Σπόρος / δεκάριο</div>
-            <div class="value">${d.seed || '—'}</div>
-          </div>
-          <div>
-            <div class="label">Φυτά / δεκάριο</div>
-            <div class="value">${d.density || '—'}</div>
-          </div>
-          <div>
-            <div class="label">Απόδοση / δεκάριο</div>
-            <div class="value">${d.yield || '—'}</div>
-          </div>
-          <div>
-            <div class="label">Βάθος σποράς (cm)</div>
-            <div class="value">${d.depth || '—'}</div>
-          </div>
-        </div>
-      </div>
-    </article>
-  `).join('');
+$("#lang").onclick = () => { L = 1 - L; try { localStorage.setItem("lang", L ? "el" : "en"); } catch {} draw(); };
+addEventListener("hashchange", () => draw(true));
+draw();
 }
-
-function filterData() {
-  const q = searchEl.value.trim().toLowerCase();
-  let filtered = [...DATA];
-  if (activeFilter !== 'all') {
-    filtered = filtered.filter(d => d.tags.includes(activeFilter));
-  }
-  if (q) {
-    filtered = filtered.filter(d =>
-      d.name.toLowerCase().includes(q) ||
-      d.varieties.toLowerCase().includes(q) ||
-      d.sow.toLowerCase().includes(q) ||
-      d.harvest.toLowerCase().includes(q)
-    );
-  }
-
-  // SORT (use transplant if sow missing)
-  const sortVal = sortEl.value;
-  const sowKey = d => {
-    const m = parseMonth(d.sow);
-    return m === 99 ? parseMonth(d.transplant) : m;
-  };
-  filtered.sort((a, b) => {
-    if (sortVal === 'sow-asc') return sowKey(a) - sowKey(b) || a.name.localeCompare(b.name,'el');
-    if (sortVal === 'sow-desc') return sowKey(b) - sowKey(a) || a.name.localeCompare(b.name,'el');
-    if (sortVal === 'harvest-asc') return parseMonth(a.harvest) - parseMonth(b.harvest) || a.name.localeCompare(b.name,'el');
-    if (sortVal === 'harvest-desc') return parseMonth(b.harvest) - parseMonth(a.harvest) || a.name.localeCompare(b.name,'el');
-    if (sortVal === 'name-asc') return a.name.localeCompare(b.name, 'el');
-    if (sortVal === 'name-desc') return b.name.localeCompare(a.name, 'el');
-    if (sortVal === 'yield-desc') return parseYield(b.yield) - parseYield(a.yield);
-    if (sortVal === 'yield-asc') return parseYield(a.yield) - parseYield(b.yield);
-    return 0;
-  });
-
-  render(filtered, q);
-}
-
-searchEl.addEventListener('input', filterData);
-searchEl.addEventListener('search', filterData);
-sortEl.addEventListener('change', filterData);
-
-document.getElementById('filters').addEventListener('click', e => {
-  if (!e.target.classList.contains('chip')) return;
-  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  e.target.classList.add('active');
-  activeFilter = e.target.dataset.filter;
-  filterData();
-});
-
-// Initial render
-filterData();
-
-// Keyboard focus polish
-searchEl.addEventListener('focus', () => {
-  setTimeout(() => window.scrollTo(0, 0), 100);
-});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>
