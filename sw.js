@@ -1,6 +1,9 @@
-const C='hort-cy-v1';
-const A=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
-e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n;}).catch(()=>caches.match('index.html'))));});
+/* Hort CY moved to /hort-cy/. This version removes the old offline copy that covered the whole address. */
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  await caches.delete('hort-cy-v1');
+  await self.clients.claim();
+  const open=await self.clients.matchAll({type:'window'});
+  await self.registration.unregister();
+  setTimeout(()=>open.forEach(c=>c.navigate(c.url).catch(()=>{})),0);
+})()));
