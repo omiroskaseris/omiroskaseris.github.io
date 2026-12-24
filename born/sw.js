@@ -1,5 +1,5 @@
 // Serves the game out of its encrypted files, once a valid key has been given on this computer.
-const V = '258ea55750bd0bd47cefafc6cfb6d9f8', CACHE = 'born-files', root = new URL('./', self.location).href, PLAY = root + 'play/';
+const V = '9f0f3214748b9c39a35a8057c2cc725a', CACHE = 'born-files', root = new URL('./', self.location).href, PLAY = root + 'play/';
 const db = () => new Promise((ok, no) => { const q = indexedDB.open('born.web', 1); q.onupgradeneeded = () => q.result.createObjectStore('k'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
 const kv = async (m, k) => { const d = await db(); return new Promise((ok, no) => { const q = d.transaction('k', m === 'get' ? 'readonly' : 'readwrite').objectStore('k')[m](k); q.onsuccess = () => { ok(q.result); d.close(); }; q.onerror = () => no(q.error); }); };
 const raw = async (n, keep) => { const c = await caches.open(CACHE), u = root + 'd/' + n; let r = await c.match(u); if (!r) { r = await fetch(u); if (!r.ok) throw new Error(n + ' ' + r.status); if (keep) await c.put(u, r.clone()).catch(() => { }); } return r.arrayBuffer(); };
