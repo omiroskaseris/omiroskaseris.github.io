@@ -1,7 +1,35 @@
 {
- "latest": "0.41.6",
+ "latest": "0.41.7",
  "stable": "0.41.3",
  "versions": [
+  {
+   "v": "0.41.7",
+   "m": "651fbe577b0c229d1e15470926bba4d1",
+   "w": 4,
+   "date": "2026-12-25",
+   "add": [
+    "Ships sail with the real wind. They tack against it, row in a calm, wait in harbour for better weather, and their captains learn the ship and the wind.",
+    "A calendar with twelve months of two days. The wind keeps one direction for a whole month and turns 30 degrees with the next: north in spring, west in summer, south in autumn, east in winter.",
+    "21 new traits, so that every action teaches something: shipmaster, reader of winds, rider, carter, boxer, kicker, wrestler, thrower, tamer, dodger, musician, thief, skinner, fire keeper, rower, eater, washing, prayer, courting, digging and sleep.",
+    "13 picture filters in the graphics settings, each with its own switch."
+   ],
+   "change": [
+    "The realistic light of the earlier versions is back.",
+    "A year has 24 days.",
+    "When you log out while guards look for you, they go on looking. You may be caught, judged or pardoned while you are away.",
+    "This version begins a new world, with new people. Your old world stays with version 0.41.6."
+   ],
+   "fix": [
+    "People seen from afar had broken, stretched legs.",
+    "Crows no longer live in the villages.",
+    "Babies crawled inside the ground and sideways, and did not obey the keys.",
+    "A mother held her baby beside her arms.",
+    "People of a new world could carry the names of your earlier lives.",
+    "'I am stuck' now also brings the body back to its normal stance."
+   ],
+   "gone": [],
+   "bad": []
+  },
   {
    "v": "0.41.6",
    "m": "1ed738bfba7b4289054c600b9b023a30",
