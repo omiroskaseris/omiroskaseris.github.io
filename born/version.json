@@ -1,0 +1,129 @@
+{
+ "latest": "0.41.5",
+ "stable": "0.41.3",
+ "versions": [
+  {
+   "v": "0.41.5",
+   "m": "b4a39e1bf3187d46e31f7e52f9f345a2",
+   "w": 2,
+   "date": "2026-12-25",
+   "add": [
+    "Choose the version you play, on the page where you press Play. The world of each kind of save is kept apart, so an older version never spoils a newer world.",
+    "The game tells you when a version comes out or is taken back, with one click (or F9) to reload. The first screen has \"Check for a new version\".",
+    "The texts and pictures on the screen have a new first arrangement. If you moved them yourself, yours stays. Settings, Screen, Arrange."
+   ],
+   "change": [
+    "A pregnancy lasts 3 minutes and the first year of life 8 minutes. The later years follow in the same measure. People in worlds you already have keep their age.",
+    "Babies crawl from the moment their mother can put them down."
+   ],
+   "fix": [
+    "Running: the body is upright, the standing leg is straighter and the hands no longer cross in front of the chest.",
+    "Entering the world: the figure you choose stays in sight all the way and becomes your body, where it used to vanish for a moment."
+   ],
+   "gone": [],
+   "bad": []
+  },
+  {
+   "v": "0.41.4",
+   "m": "cc45bd28755d405e0dbb914f64b40466",
+   "w": 1,
+   "date": "2026-12-25",
+   "add": [
+    "New map: press Esc and choose \"A new world\" to play on the continents. Old worlds stay on the islands, and starting a new world erases the old one.",
+    "Arrows: press 7 to pull an arrow out.",
+    "Field of view: it now goes up to 120."
+   ],
+   "change": [
+    "Legendary beasts: they're much harder now, all three can be reached, and the map no longer shows where they are or how far.",
+    "Guards: one guard chases you and the rest protect the villagers, and they can swim after you."
+   ],
+   "fix": [
+    "The shine: please check if it's gone. If you still see it, set Glow and Colour mood under Graphics to 0 and send a picture."
+   ],
+   "gone": [],
+   "bad": [
+    "Reported by players: the character disappears when entering the world, and walking and running look wrong. Both were worked on in 0.41.5."
+   ]
+  },
+  {
+   "v": "0.41.3",
+   "m": "50ce8090dd832c675d9bf7a2b7ad1514",
+   "w": 1,
+   "date": "2026-12-25",
+   "stable": 1,
+   "add": [],
+   "change": [
+    "A new soul is simple and has one modifier. More come with the lives it lives."
+   ],
+   "fix": [],
+   "gone": [],
+   "bad": []
+  },
+  {
+   "v": "0.41.2",
+   "m": "7b73606475cd586d57ee308fb6bbc56b",
+   "w": 1,
+   "date": "2026-12-25",
+   "add": [
+    "Small wings of light on every soul from its first day."
+   ],
+   "change": [
+    "Souls have their first look again, like ether with a glowing heart, in many symmetrical forms."
+   ],
+   "fix": [],
+   "gone": [
+    "Souls cut like gems."
+   ],
+   "bad": []
+  },
+  {
+   "v": "0.41.1",
+   "m": "1edb9a7afc4a9be0302cbd6d7c0df5e8",
+   "w": 1,
+   "date": "2026-12-25",
+   "add": [],
+   "change": [
+    "Throws are slower, so you can see them.",
+    "Souls cut like gems."
+   ],
+   "fix": [
+    "The left hand, fists and wrists.",
+    "The soul's menus go away after a match."
+   ],
+   "gone": [],
+   "bad": []
+  },
+  {
+   "v": "0.41",
+   "m": "cf17d1c5f27737762c07d79d83ed87ea",
+   "w": 1,
+   "date": "2026-12-25",
+   "add": [
+    "A world of continents and seas.",
+    "Fishing, ships, trade and towns.",
+    "Souls, legends and auras.",
+    "New animals, sounds, hair and clothes that move.",
+    "Crafting with twenty levels."
+   ],
+   "change": [],
+   "fix": [],
+   "gone": [],
+   "bad": [
+    "Hands and wrists can bend the wrong way."
+   ]
+  },
+  {
+   "v": "0.37.1",
+   "m": "5875ae5c94949bb455f6e9a4434f4162",
+   "w": 0,
+   "date": "2026-12-24",
+   "add": [
+    "The game on eight islands, before the continents."
+   ],
+   "change": [],
+   "fix": [],
+   "gone": [],
+   "bad": []
+  }
+ ]
+}

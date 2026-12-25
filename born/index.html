@@ -13,11 +13,15 @@ form{display:grid;gap:10px;margin-top:10px;max-width:430px}label{font-size:15px;
 .r{display:flex;gap:10px}input{flex:1;min-width:0;background:#000a;border:1px solid var(--line);color:var(--ink);font:600 17px/1 ui-monospace,Consolas,monospace;letter-spacing:.05em;padding:14px;border-radius:3px;text-transform:uppercase}
 button.go{background:var(--amber);color:#1a1204;border:0;border-radius:3px;font:600 17px/1 inherit;font-family:inherit;padding:0 26px;min-height:50px;cursor:pointer}button.go:hover{background:#ffc354}button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}#msg{min-height:1.6em;font-size:15px}#msg.bad{color:#ff9a80}
+#in{display:grid;gap:10px;justify-items:start}#in .r{margin-bottom:6px}select{background:#000c;color:var(--ink);border:1px solid var(--line);border-radius:3px;font:inherit;font-size:16px;padding:10px 12px;min-width:280px;max-width:100%}option{background:#14161a}
+#news{background:#0b0c0ef2;border-top:1px solid var(--line);padding:44px clamp(18px,4vw,56px) 70px}#news h2{margin:0 0 12px;font:400 34px/1.2 Georgia,"Times New Roman",serif}#news p{max-width:70ch}.re{border-left:3px solid var(--amber);padding-left:14px}
+#notes{margin-top:26px;max-width:900px}#notes details{border-top:1px solid var(--line);padding:14px 0}#notes summary{cursor:pointer;font-size:20px;font-weight:600}#notes summary small{font-weight:400;font-size:15px;color:var(--dim);margin-left:10px}#notes summary b{font-size:14px;color:var(--amber);margin-left:10px;font-weight:600}#notes h3{margin:16px 0 4px;font-size:15px;color:var(--amber);font-weight:600}#notes ul{margin:0;padding-left:20px}#notes li{max-width:72ch;margin:4px 0}
 .tv{font-weight:600;color:var(--amber);margin-left:8px}[hidden]{display:none!important}@media(max-width:640px){.bg:after{background:#0b0c0ed0}.r{flex-direction:column}}
 </style></head><body><div class="bg"></div>
 <header><a href="/" aria-label="Omiros">𝒪ℳℋℛ𝒪𝒮</a><button class="l" id="lang" type="button"></button></header>
-<main><h1>BORN</h1><p class="d">0.41.3 <b class="tv">Test version</b></p><p data-t="lead"></p>
+<main><h1>BORN</h1><p class="d"><span id="now">0.41.5</span> <b class="tv">Test version</b></p><p data-t="lead"></p>
 <form id="f"><label for="k" data-t="label"></label><div class="r"><input id="k" autocomplete="off" spellcheck="false" placeholder="BORN-XXXXX-XXXXX-XXXXX" maxlength="40"><button class="go" data-t="open"></button></div></form>
-<div id="in" hidden><div class="r"><button class="go" id="play" type="button" data-t="play"></button></div><button class="l" id="out" type="button" data-t="out"></button></div>
+<div id="in" hidden><div class="r"><button class="go" id="play" type="button" data-t="play"></button></div><label for="ver">Version to play</label><select id="ver"></select><p class="d" id="own" hidden></p><button class="l" id="out" type="button" data-t="out"></button></div>
 <div id="msg" role="status"></div><p class="d" data-t="need"></p><a class="d" href="credits.txt" data-t="cred"></a></main>
-<script src="gate.js?v=0413"></script></body></html>
+<section id="news" hidden><h2>What is new</h2><p class="re"><b>Is the game open in another tab?</b> Reload that page to get the new version. Your world is saved first.</p><div id="notes"></div></section>
+<script src="gate.js?v=0415"></script></body></html>
