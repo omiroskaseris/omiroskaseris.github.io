@@ -1,7 +1,34 @@
 {
- "latest": "0.41.8",
+ "latest": "0.41.9",
  "stable": "0.41.3",
  "versions": [
+  {
+   "v": "0.41.9",
+   "m": "716cbc1deadb4fdf1ab996b170625cd8",
+   "w": 5,
+   "date": "2026-12-25",
+   "add": [
+    "All six ships are made new from nothing: planks with real grain and rivets, decks full of a ship's things, cabins, stairs, bunks, a ship's boat. You can walk everywhere on them, and nothing passes through them.",
+    "Sails and flags of cloth that move with the wind. Every sail has its own rope: take it with E, pull with the left mouse button, ease with the right one, tie it with E, let it go with X. The rope that turns the sail works the same way.",
+    "Six moorings on every ship, posts on every pier, and a coil of rope on each ship of yours. Carry it in the hand or over the shoulder (Q), tie it from mooring to mooring. Every metre you tie is used up. Pull the ship to the pier with it.",
+    "Anchors are carried to the rail and thrown by hand, on a rope or on a chain, and hauled back by hand."
+   ],
+   "change": [
+    "You get aboard with your own body: step over, jump over the gap, or climb the side. Nothing moves you by itself.",
+    "The wheel is taken from behind, stays where you turn it, and X brings it back to the middle.",
+    "A ship that is not tied and not anchored drifts away.",
+    "This version begins a new world, with new people. Your old world stays with version 0.41.8."
+   ],
+   "fix": [
+    "Swimmers no longer go through the side of a ship."
+   ],
+   "gone": [
+    "Space no longer sets the sail and B no longer drops the anchor. Your hands do it."
+   ],
+   "bad": [
+    "The new shipyard, half on land and half in water, with painting of sails and flags, is still being built."
+   ]
+  },
   {
    "v": "0.41.8",
    "m": "4e8a373c79853678b9217a018980ba3e",
