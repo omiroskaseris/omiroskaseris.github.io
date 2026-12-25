@@ -1,7 +1,22 @@
 {
- "latest": "0.41.7",
+ "latest": "0.41.8",
  "stable": "0.41.3",
  "versions": [
+  {
+   "v": "0.41.8",
+   "m": "4e8a373c79853678b9217a018980ba3e",
+   "w": 4,
+   "date": "2026-12-25",
+   "add": [
+    "The maker sees which key plays, which version, when and for how long. Nothing else is sent."
+   ],
+   "change": [],
+   "fix": [
+    "As a soul, the bar with your powers covered the cards of the two people and other text. It now has its own place."
+   ],
+   "gone": [],
+   "bad": []
+  },
   {
    "v": "0.41.7",
    "m": "651fbe577b0c229d1e15470926bba4d1",
