@@ -1,7 +1,40 @@
 {
- "latest": "0.41.5",
+ "latest": "0.41.6",
  "stable": "0.41.3",
  "versions": [
+  {
+   "v": "0.41.6",
+   "m": "1ed738bfba7b4289054c600b9b023a30",
+   "w": 3,
+   "date": "2026-12-25",
+   "add": [
+    "Ports are built by the towns: a wooden pier you can walk on, climb and swim beneath, lighthouse, port office, yard and warehouses.",
+    "Every ship is built, launched before the town, and sails out to find other harbours. Traders carry what others lack.",
+    "Hand carts: take one by the shafts, push it, steer it, load it.",
+    "Each nation calls to the table in its own way: horn, trumpet, bell, conch, yells, struck plank, gong or chimes.",
+    "Souls start small and grow with every life lived, by the numbers of nature.",
+    "The maker can change the numbers of the game for everybody. You are told, and reload when you like."
+   ],
+   "change": [
+    "A year of childhood: the first takes 8 minutes, at 30 minutes the child is three. Then it walks, runs, talks, learns and fights.",
+    "The old shapes and the big wings of the souls are back.",
+    "As a soul you see from the height of a person, and the wheel zooms.",
+    "On the way to a meeting and during it you can turn the camera. They sit down on the ground and kiss there.",
+    "The number of guards follows their strength against yours. They push you down or put you in irons, and walk you to prison.",
+    "The card of whoever you look at: larger letters, and a picture with a number for each trait."
+   ],
+   "fix": [
+    "Nobody walks through furniture, stalls, tents or frames any more.",
+    "Nobody works on air: there is always a thing under the hands.",
+    "A child that was put down could stay tilted or walk inside the ground.",
+    "Small children of 0.41.5 could not walk by themselves.",
+    "Nobody is invincible any more."
+   ],
+   "gone": [
+    "The glow over the picture."
+   ],
+   "bad": []
+  },
   {
    "v": "0.41.5",
    "m": "b4a39e1bf3187d46e31f7e52f9f345a2",
