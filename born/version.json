@@ -1,7 +1,31 @@
 {
- "latest": "0.41.9",
+ "latest": "0.41.10",
  "stable": "0.41.3",
  "versions": [
+  {
+   "v": "0.41.10",
+   "m": "cc26ec7c1b8bd9bb91c1dab12e38daef",
+   "w": 6,
+   "date": "2026-12-25",
+   "add": [
+    "A new shipyard, half on the land and half in the water: ways that run down into the harbour, two landings with moorings and lamps, a great winch, a crane and a roofed workshop.",
+    "Reel your ship in: take the long rope from the right landing, tie it to the bow of your ship, then walk round the winch with the left mouse button held. The right button eases her out.",
+    "On the slip she stands on props. You can climb aboard, work on her, and knock out the wedges (E) to send her sliding back into the water.",
+    "The table under the roof: repair the hull, fit a second layer of oak, copper on the bottom, a deeper hold or a ram.",
+    "Paint the sails and the flag at the same table: colours, patterns, emblems, the colours of the eight nations, the signs of the eight faiths, or your own PNG picture. The picture stays on your computer."
+   ],
+   "change": [
+    "Bigger ships are now built on the slip of your own yard, plank by plank, and you launch them yourself.",
+    "Material in the hold of a ship on the slip is used first for work on her.",
+    "A shipyard needs more room by the water than before.",
+    "This version begins a new world, with new people. Your old world stays with version 0.41.9."
+   ],
+   "fix": [],
+   "gone": [],
+   "bad": [
+    "Two towns have a coast too steep for a shipyard."
+   ]
+  },
   {
    "v": "0.41.9",
    "m": "716cbc1deadb4fdf1ab996b170625cd8",
