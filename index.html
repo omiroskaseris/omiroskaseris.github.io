@@ -28,13 +28,14 @@ h1,h2,h3,p,ul{margin:0;font-weight:400}
    web     : optional; URL of an online version, shows "Open web version"
    page    : optional; a page of its own, opened directly from the wall
    legal   : optional; [["privacy.html","privacy"],["license.html","license"]] adds the legal links
+   video   : optional; [video file, picture shown before it plays]
    cover   : image file for the wall; empty = the built-in illustration
    shots   : image files or URLs, e.g. ["shot1.png"]; empty = section hidden
    log     : [["v0.02","2026-12-21",["English","Greek"]]]; empty = section hidden */
 const CONTACT = { github: "", email: "omiroskaseris@gmail.com" };
 
 const APPS = [
-  { id: "born", name: "BORN", version: "0.41.4, test version", platform: "Web", link: "", web: "/born/", cover: "/born/cover.jpg",
+  { id: "born", name: "BORN", version: "0.41.4, test version", platform: "Web", link: "", web: "/born/", cover: "/born/cover.jpg", video: ["/media/born-trailer.mp4", "/media/born-trailer.jpg"],
     desc: ["An open world life and dynasty game in the browser. This is a test version: expect faults. Entry with a personal key.", "Παιχνίδι ζωής και ελευθερίας σε ανοιχτό κόσμο, στο πρόγραμμα περιήγησης. Είσοδος με προσωπικό κλειδί."],
     features: [
       ["Continents and seas with eight peoples, each with their own clothes, houses and dances", "Οκτώ νησιά με δικούς τους λαούς, ρούχα, σπίτια και χορούς"],
@@ -148,6 +149,7 @@ h3{font-size:14px;color:var(--dim);margin-bottom:10px}
 .wide{grid-column:1/-1}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .shots img{width:100%;display:block}
+.film{margin-top:clamp(32px,4vw,52px)}.film video{width:100%;aspect-ratio:16/9;display:block;background:#000}
 .dl{margin-right:12px;display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 26px;background:var(--amber);color:#121314;font-size:14px;font-weight:600;text-decoration:none}
 .next{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:clamp(36px,5vw,64px);padding-top:12px;font-size:14px}
 .next a{display:flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none}.next a:hover{color:var(--ink)}
@@ -290,6 +292,7 @@ const url = a => a.page ? esc(a.page) : "#" + esc(a.id); const wall = () => `<di
 const app = a => { const nx = APPS[(APPS.indexOf(a) + 1) % APPS.length];
   return `<div class="hero">${cover(a)}</div><article class="page"><h2 class="caps" tabindex="-1">${esc(a.name)}</h2><p class="lead">${x(a.desc)}</p>
   ${a.link ? `<a class="dl" href="${esc(a.link)}">${t("get")}</a>` : ""}${a.web ? `<a class="dl" href="${esc(a.web)}">${t("open")}</a>` : ""}
+  ${a.video ? `<section class="film"><h3>Trailer</h3><video controls playsinline preload="none" poster="${esc(a.video[1])}" src="${esc(a.video[0])}" aria-label="${esc(a.name)} trailer"></video></section>` : ""}
   <div class="cols"><section><h3>${t("feat")}</h3><ul>${a.features.map(i => `<li>${x(i)}</li>`).join("")}</ul></section>
   <section><h3>${t("info")}</h3><ul class="fact"><li><span>${t("plat")}</span><span>${esc(a.platform)}</span></li>${a.version ? `<li><span>${t("ver")}</span><span>${esc(a.version)}</span></li>` : ""}<li><span>${t("stat")}</span><span>${a.link ? t("ok") : a.web ? t("online") : t("dev")}</span></li></ul>
   <h3>${t("req")}</h3><ul><li>${x(a.needs)}</li></ul>${a.legal ? `<h3 style="margin-top:32px">${t("legal")}</h3><ul>${a.legal.map(l => `<li><a href="${esc(l[0])}">${t(l[1])}</a></li>`).join("")}</ul>` : ""}</section>
